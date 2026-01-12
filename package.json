@@ -1,0 +1,445 @@
+{
+  "name": "repo-agent-builder",
+  "displayName": "Copilot Agent Builder",
+  "description": "Create and manage repo-scoped GitHub Copilot Chat custom agents (agent/prompt/instructions) from VS Code.",
+  "version": "0.2.3",
+  "publisher": "your-publisher-id",
+  "license": "MIT",
+  "icon": "images/icon.png",
+  "engines": {
+    "vscode": "^1.106.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/your-org/repo-agent-builder.git"
+  },
+  "categories": [
+    "AI",
+    "Productivity",
+    "Other"
+  ],
+  "keywords": [
+    "copilot",
+    "agents",
+    "agent builder",
+    "github copilot chat",
+    "prompt",
+    "instructions",
+    "mcp",
+    "vscode",
+    "repo scoped",
+    "custom agent",
+    "chat"
+  ],
+  "galleryBanner": {
+    "color": "#0f172a",
+    "theme": "dark"
+  },
+  "main": "./dist/extension.js",
+  "activationEvents": [
+    "onCommand:agentBuilder.createMenu",
+    "onCommand:agentBuilder.moreMenu",
+    "onView:repoAgentBuilderView",
+    "onCommand:repoAgentBuilder.createAgentBuilder",
+    "onCommand:repoAgentBuilder.installMultiAgentBuilder",
+    "onCommand:repoAgentBuilder.resetTemplate",
+    "onCommand:repoAgentBuilder.ensureRepoStructure",
+    "onCommand:repoAgentBuilder.refresh",
+    "onCommand:repoAgentBuilder.openFile",
+    "onCommand:repoAgentBuilder.openAgentFromGroup",
+    "onCommand:repoAgentBuilder.openPromptFromGroup",
+    "onCommand:repoAgentBuilder.openInstructionsFromGroup",
+    "onCommand:repoAgentBuilder.deleteArtifact",
+    "onCommand:repoAgentBuilder.revealInExplorer",
+    "onCommand:repoAgentBuilder.showToolDiagnostics",
+    "onCommand:repoAgentBuilder.createEval",
+    "onCommand:repoAgentBuilder.exportToolCatalog",
+    "onCommand:repoAgentBuilder.importToolCatalog",
+    "onCommand:repoAgentBuilder.openAgentBuilderFolder",
+    "onCommand:repoAgentBuilder.openReadme",
+    "onCommand:repoAgentBuilder.openResult",
+    "onCommand:repoAgentBuilder.deleteResult",
+    "onCommand:repoAgentBuilder.deleteEval",
+    "onCommand:repoAgentBuilder.createEmptyTriplet",
+    "onCommand:agentBuilder.runAutonomousCommand",
+    "onCommand:agentBuilder.runEvalCommand",
+    "onCommand:agentBuilder.runAllEvalsCommand",
+    "onCommand:agentBuilder.openLastEvalResult",
+    "onLanguageModelTool:agentBuilder.listArtifacts",
+    "onLanguageModelTool:agentBuilder.createArtifacts",
+    "onLanguageModelTool:agentBuilder.updateArtifacts",
+    "onLanguageModelTool:agentBuilder.deleteArtifacts",
+    "onLanguageModelTool:agentBuilder.listAvailableTools",
+    "onLanguageModelTool:agentBuilder.exportToolCatalog",
+    "onLanguageModelTool:agentBuilder.runAutonomous",
+    "onLanguageModelTool:agentBuilder.runEval",
+    "onLanguageModelTool:agentBuilder.ping",
+    "onLanguageModelTool:agentBuilder.diagnostics"
+  ],
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "repoAgentBuilder",
+          "title": "Repo Agent Builder",
+          "icon": "resources/icon.svg"
+        }
+      ]
+    },
+    "viewsWelcome": [
+      {
+        "view": "repoAgentBuilderView",
+        "contents": "Create your first agent to get started.\n[Create Agent Builder](command:repoAgentBuilder.createAgentBuilder) · [Create Custom Agent](command:repoAgentBuilder.createEmptyTriplet)",
+        "when": "!repoAgentBuilder.hasAgents"
+      },
+      {
+        "view": "repoAgentBuilderView",
+        "contents": "No evaluations found.\n[Create Starter Eval](command:repoAgentBuilder.createEval) · [Open Evals Folder](command:repoAgentBuilder.openAgentBuilderFolder)",
+        "when": "!repoAgentBuilder.hasEvals"
+      }
+    ],
+    "views": {
+      "repoAgentBuilder": [
+        {
+          "id": "repoAgentBuilderView",
+          "name": "Repo Agent Builder"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "agentBuilder.createMenu",
+        "title": "Create…",
+        "category": "Repo Agent Builder"
+      },
+      {
+        "command": "agentBuilder.moreMenu",
+        "title": "More…",
+        "category": "Repo Agent Builder"
+      },
+      {
+        "command": "repoAgentBuilder.createAgentBuilder",
+        "title": "Create Agent Builder",
+        "category": "Repo Agent Builder"
+      },
+      {
+        "command": "repoAgentBuilder.installMultiAgentBuilder",
+        "title": "Install Multi-Agent Builder",
+        "category": "Repo Agent Builder"
+      },
+      {
+        "command": "repoAgentBuilder.resetTemplate",
+        "title": "Reset Agent Builder Template",
+        "category": "Repo Agent Builder"
+      },
+      {
+        "command": "repoAgentBuilder.ensureRepoStructure",
+        "title": "Ensure Agent Builder Folders",
+        "category": "Repo Agent Builder"
+      },
+      {
+        "command": "repoAgentBuilder.refresh",
+        "title": "Refresh",
+        "category": "Repo Agent Builder"
+      },
+      {
+        "command": "repoAgentBuilder.openFile",
+        "title": "Open Artifact",
+        "category": "Repo Agent Builder"
+      },
+      {
+        "command": "repoAgentBuilder.openAgentFromGroup",
+        "title": "Open Agent",
+        "category": "Repo Agent Builder"
+      },
+      {
+        "command": "repoAgentBuilder.openPromptFromGroup",
+        "title": "Open Prompt",
+        "category": "Repo Agent Builder"
+      },
+      {
+        "command": "repoAgentBuilder.openInstructionsFromGroup",
+        "title": "Open Instructions",
+        "category": "Repo Agent Builder"
+      },
+      {
+        "command": "repoAgentBuilder.deleteArtifact",
+        "title": "Delete Artifact",
+        "category": "Repo Agent Builder"
+      },
+      {
+        "command": "repoAgentBuilder.revealInExplorer",
+        "title": "Reveal in Explorer",
+        "category": "Repo Agent Builder"
+      },
+      {
+        "command": "repoAgentBuilder.showToolDiagnostics",
+        "title": "Show Tool Diagnostics",
+        "category": "Repo Agent Builder"
+      },
+      {
+        "command": "repoAgentBuilder.createEval",
+        "title": "Create Evaluation",
+        "category": "Repo Agent Builder"
+      },
+      {
+        "command": "agentBuilder.runAutonomousCommand",
+        "title": "Agent Builder: Run Autonomous",
+        "category": "Repo Agent Builder"
+      },
+      {
+        "command": "agentBuilder.runEvalCommand",
+        "title": "Agent Builder: Run Eval",
+        "category": "Repo Agent Builder"
+      },
+      {
+        "command": "agentBuilder.runAllEvalsCommand",
+        "title": "Agent Builder: Run All Evals",
+        "category": "Repo Agent Builder"
+      },
+      {
+        "command": "agentBuilder.openLastEvalResult",
+        "title": "Agent Builder: Open Last Eval Result",
+        "category": "Repo Agent Builder"
+      },
+      {
+        "command": "agentBuilder.runAutonomous",
+        "title": "Agent Builder: Run Autonomous (Tool)",
+        "category": "Repo Agent Builder"
+      },
+      {
+        "command": "agentBuilder.runEval",
+        "title": "Agent Builder: Run Eval (Tool)",
+        "category": "Repo Agent Builder"
+      },
+      {
+        "command": "repoAgentBuilder.exportToolCatalog",
+        "title": "Agent Builder: Export Tool Catalog",
+        "category": "Repo Agent Builder"
+      },
+      {
+        "command": "repoAgentBuilder.importToolCatalog",
+        "title": "Agent Builder: Import Tool Catalog",
+        "category": "Repo Agent Builder"
+      },
+      {
+        "command": "repoAgentBuilder.openAgentBuilderFolder",
+        "title": "Open Agent Builder Folder",
+        "category": "Repo Agent Builder"
+      },
+      {
+        "command": "repoAgentBuilder.openReadme",
+        "title": "Open Agent Builder README",
+        "category": "Repo Agent Builder"
+      },
+      {
+        "command": "repoAgentBuilder.openResult",
+        "title": "Open Eval Result",
+        "category": "Repo Agent Builder"
+      },
+      {
+        "command": "repoAgentBuilder.deleteResult",
+        "title": "Delete Eval Result",
+        "category": "Repo Agent Builder"
+      },
+      {
+        "command": "repoAgentBuilder.deleteEval",
+        "title": "Delete Evaluation",
+        "category": "Repo Agent Builder"
+      },
+      {
+        "command": "repoAgentBuilder.createEmptyTriplet",
+        "title": "Create Empty Agent Triplet",
+        "category": "Repo Agent Builder"
+      }
+    ],
+    "menus": {
+      "view/title": [
+        {
+          "command": "agentBuilder.createMenu",
+          "when": "view == repoAgentBuilderView",
+          "group": "navigation",
+          "icon": "$(add)"
+        },
+        {
+          "command": "repoAgentBuilder.refresh",
+          "when": "view == repoAgentBuilderView",
+          "group": "navigation",
+          "icon": "$(refresh)"
+        },
+        {
+          "command": "agentBuilder.moreMenu",
+          "when": "view == repoAgentBuilderView",
+          "group": "navigation",
+          "icon": "$(kebab-horizontal)"
+        }
+      ],
+      "view/item/context": [
+        {
+          "command": "repoAgentBuilder.openFile",
+          "when": "viewItem == agentBuilder.template || viewItem == agentBuilder.customAgent.agentFile || viewItem == agentBuilder.customAgent.promptFile || viewItem == agentBuilder.customAgent.instructionsFile || viewItem == agentBuilder.eval",
+          "group": "inline"
+        },
+        {
+          "command": "repoAgentBuilder.revealInExplorer",
+          "when": "viewItem == agentBuilder.customAgent.agentFile || viewItem == agentBuilder.customAgent.promptFile || viewItem == agentBuilder.customAgent.instructionsFile",
+          "group": "inline"
+        },
+        {
+          "command": "repoAgentBuilder.installMultiAgentBuilder",
+          "when": "viewItem == agentBuilder.template || viewItem == agentBuilder.section.agentBuilder",
+          "group": "navigation"
+        },
+        {
+          "command": "repoAgentBuilder.resetTemplate",
+          "when": "viewItem == agentBuilder.template || viewItem == agentBuilder.section.agentBuilder",
+          "group": "navigation"
+        },
+        {
+          "command": "repoAgentBuilder.createAgentBuilder",
+          "when": "viewItem == agentBuilder.section.agentBuilder",
+          "group": "navigation"
+        },
+        {
+          "command": "repoAgentBuilder.createEmptyTriplet",
+          "when": "viewItem == agentBuilder.section.customAgents",
+          "group": "navigation"
+        },
+        {
+          "command": "repoAgentBuilder.refresh",
+          "when": "viewItem == agentBuilder.section.customAgents || viewItem == agentBuilder.section.agentBuilder || viewItem == agentBuilder.section.evals || viewItem == agentBuilder.section.results",
+          "group": "navigation"
+        },
+        {
+          "command": "agentBuilder.runAllEvalsCommand",
+          "when": "viewItem == agentBuilder.section.evals",
+          "group": "navigation"
+        },
+        {
+          "command": "repoAgentBuilder.createEval",
+          "when": "viewItem == agentBuilder.section.evals",
+          "group": "navigation"
+        },
+        {
+          "command": "agentBuilder.openLastEvalResult",
+          "when": "viewItem == agentBuilder.section.evals || viewItem == agentBuilder.section.results",
+          "group": "navigation"
+        },
+        {
+          "command": "repoAgentBuilder.openAgentFromGroup",
+          "when": "viewItem == agentBuilder.customAgent",
+          "group": "navigation"
+        },
+        {
+          "command": "repoAgentBuilder.openPromptFromGroup",
+          "when": "viewItem == agentBuilder.customAgent",
+          "group": "navigation"
+        },
+        {
+          "command": "repoAgentBuilder.openInstructionsFromGroup",
+          "when": "viewItem == agentBuilder.customAgent",
+          "group": "navigation"
+        },
+        {
+          "command": "agentBuilder.runAutonomousCommand",
+          "when": "viewItem == agentBuilder.customAgent || viewItem == agentBuilder.customAgent.agentFile || viewItem == agentBuilder.customAgent.promptFile || viewItem == agentBuilder.customAgent.instructionsFile",
+          "group": "navigation"
+        },
+        {
+          "command": "repoAgentBuilder.deleteArtifact",
+          "when": "viewItem == agentBuilder.customAgent || viewItem == agentBuilder.customAgent.agentFile || viewItem == agentBuilder.customAgent.promptFile || viewItem == agentBuilder.customAgent.instructionsFile",
+          "group": "navigation"
+        },
+        {
+          "command": "agentBuilder.runEvalCommand",
+          "when": "viewItem == agentBuilder.eval",
+          "group": "inline"
+        },
+        {
+          "command": "repoAgentBuilder.deleteEval",
+          "when": "viewItem == agentBuilder.eval",
+          "group": "navigation"
+        },
+        {
+          "command": "repoAgentBuilder.openResult",
+          "when": "viewItem == agentBuilder.evalResult",
+          "group": "inline"
+        },
+        {
+          "command": "repoAgentBuilder.deleteResult",
+          "when": "viewItem == agentBuilder.evalResult",
+          "group": "navigation"
+        }
+      ]
+    },
+    "languageModelTools": [
+      {
+        "id": "agentBuilder.listArtifacts",
+        "command": "agentBuilder.listArtifacts",
+        "title": "List Agent Builder Artifacts"
+      },
+      {
+        "id": "agentBuilder.createArtifacts",
+        "command": "agentBuilder.createArtifacts",
+        "title": "Create Agent Builder Artifacts"
+      },
+      {
+        "id": "agentBuilder.updateArtifacts",
+        "command": "agentBuilder.updateArtifacts",
+        "title": "Update Agent Builder Artifacts"
+      },
+      {
+        "id": "agentBuilder.deleteArtifacts",
+        "command": "agentBuilder.deleteArtifacts",
+        "title": "Delete Agent Builder Artifacts"
+      },
+      {
+        "id": "agentBuilder.listAvailableTools",
+        "command": "agentBuilder.listAvailableTools",
+        "title": "List Available Language Model Tools"
+      },
+      {
+        "id": "agentBuilder.exportToolCatalog",
+        "command": "agentBuilder.exportToolCatalog",
+        "title": "Export Agent Builder Tool Catalog"
+      },
+      {
+        "id": "agentBuilder.runAutonomous",
+        "command": "agentBuilder.runAutonomous",
+        "title": "Run Agent Builder Autonomous Mode"
+      },
+      {
+        "id": "agentBuilder.runEval",
+        "command": "agentBuilder.runEval",
+        "title": "Run Agent Builder Eval"
+      },
+      {
+        "id": "agentBuilder.ping",
+        "command": "agentBuilder.ping",
+        "title": "Ping Agent Builder Tools"
+      },
+      {
+        "id": "agentBuilder.diagnostics",
+        "command": "agentBuilder.diagnostics",
+        "title": "Agent Builder Diagnostics"
+      }
+    ]
+  },
+  "scripts": {
+    "compile": "tsc -p ./",
+    "lint": "eslint src --ext .ts",
+    "package:vsix": "npm run compile && node -r ./scripts/file-polyfill.js ./node_modules/vsce/vsce package"
+  },
+  "devDependencies": {
+    "@types/node": "^20.10.0",
+    "@types/vscode": "^1.106.0",
+    "@typescript-eslint/eslint-plugin": "^6.21.0",
+    "@typescript-eslint/parser": "^6.21.0",
+    "eslint": "^8.57.1",
+    "typescript": "^5.5.4",
+    "vsce": "^2.12.0"
+  },
+  "dependencies": {
+    "yaml": "^2.5.1"
+  }
+}

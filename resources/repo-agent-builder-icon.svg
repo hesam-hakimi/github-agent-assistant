@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Simple monochrome VS Code sidebar icon (no curves: only rect/line/polyline). -->
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <!-- Transparent background; solid black shapes -->
+  <g fill="#000" stroke="#000" stroke-width="6" stroke-linecap="square" stroke-linejoin="miter">
+    <!-- Robot head -->
+    <rect x="32" y="8" width="64" height="36" rx="0" ry="0" fill="#000" stroke="none"/>
+    <!-- Antenna -->
+    <rect x="61" y="0" width="6" height="10" stroke="none"/>
+    <rect x="56" y="0" width="16" height="6" stroke="none"/>
+    <!-- Ears -->
+    <rect x="24" y="18" width="8" height="16" stroke="none"/>
+    <rect x="96" y="18" width="8" height="16" stroke="none"/>
+    <!-- Eyes (white cutouts) -->
+    <rect x="46" y="22" width="12" height="12" fill="#fff" stroke="none"/>
+    <rect x="70" y="22" width="12" height="12" fill="#fff" stroke="none"/>
+
+    <!-- Gear (blocky) -->
+    <rect x="50" y="44" width="28" height="28" fill="#000" stroke="none"/>
+    <!-- Teeth -->
+    <rect x="60" y="38" width="8" height="8" stroke="none"/>
+    <rect x="60" y="72" width="8" height="8" stroke="none"/>
+    <rect x="42" y="56" width="8" height="8" stroke="none"/>
+    <rect x="78" y="56" width="8" height="8" stroke="none"/>
+    <rect x="46" y="46" width="8" height="8" stroke="none"/>
+    <rect x="74" y="46" width="8" height="8" stroke="none"/>
+    <rect x="46" y="70" width="8" height="8" stroke="none"/>
+    <rect x="74" y="70" width="8" height="8" stroke="none"/>
+    <!-- Center (white hole) -->
+    <rect x="60" y="54" width="8" height="8" fill="#fff" stroke="none"/>
+
+    <!-- Document / checklist outline -->
+    <rect x="20" y="78" width="88" height="44" fill="none" stroke="#000"/>
+    <!-- Checklist lines -->
+    <line x1="54" y1="92" x2="78" y2="92"/>
+    <line x1="54" y1="104" x2="78" y2="104"/>
+    <line x1="54" y1="116" x2="92" y2="116"/>
+
+    <!-- Checkmarks -->
+    <polyline points="30,92 34,96 42,88" fill="none"/>
+    <polyline points="30,104 34,108 42,100" fill="none"/>
+    <polyline points="30,116 34,120 42,112" fill="none"/>
+
+    <!-- Plus badge -->
+    <rect x="88" y="88" width="24" height="24" fill="#000" stroke="none"/>
+    <rect x="98" y="92" width="4" height="16" fill="#fff" stroke="none"/>
+    <rect x="92" y="98" width="16" height="4" fill="#fff" stroke="none"/>
+  </g>
+</svg>

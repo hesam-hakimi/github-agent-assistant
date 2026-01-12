@@ -1,0 +1,10 @@
+.vscode/**
+.gitignore
+tsconfig.json
+tsconfig.*.json
+**/*.ts
+src/**
+*.log
+eslint.config.js
+.eslintrc.json
+scripts/**
